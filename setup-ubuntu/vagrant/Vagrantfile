@@ -1,0 +1,58 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Lab VM for the Cilium & eBPF course.
+#
+# Boots one Ubuntu 24.04 VM in VirtualBox and installs Docker, kubectl, kind,
+# helm, cilium-cli and hubble-cli with ../setup-ubuntu.sh. It does NOT create a
+# cluster: every scenario creates its own kind cluster inside the VM.
+#
+# Usage (from this folder):
+#   vagrant up        # first run downloads the box and provisions the VM
+#   vagrant ssh       # open a shell in the VM, then: cd ~/cilium-course-bb
+#
+# Resources can be changed without editing this file:
+#   LAB_CPUS=6 LAB_MEMORY=12288 vagrant up      # Linux / macOS
+#   $env:LAB_CPUS=6; vagrant up                 # Windows PowerShell
+#
+# The repository root is shared into the VM at /home/vagrant/cilium-course-bb,
+# so files edited on the host are visible in the VM and the other way round.
+
+Vagrant.require_version ">= 2.4.0"
+
+LAB_CPUS   = Integer(ENV.fetch("LAB_CPUS",   "4"))
+LAB_MEMORY = Integer(ENV.fetch("LAB_MEMORY", "8192"))   # MiB
+
+Vagrant.configure("2") do |config|
+  # bento publishes both amd64 and arm64 VirtualBox builds of this box; Vagrant
+  # picks the one matching the host (Intel/AMD PC, or Apple Silicon Mac).
+  config.vm.box      = "bento/ubuntu-24.04"
+  config.vm.hostname = "cilium-lab"
+
+  # Share the whole repository, not only this folder.
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+  config.vm.synced_folder "../..", "/home/vagrant/cilium-course-bb"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name   = "cilium-course-lab"
+    vb.cpus   = LAB_CPUS
+    vb.memory = LAB_MEMORY
+    vb.gui    = false
+  end
+
+  # Runs as the 'vagrant' user: setup-ubuntu.sh refuses root and calls sudo
+  # itself. Vagrant uploads the file and converts Windows line endings, so the
+  # provisioning works even from a checkout with CRLF endings.
+  config.vm.provision "lab-tools", type: "shell",
+    path: "../setup-ubuntu.sh", privileged: false
+
+  config.vm.post_up_message = <<~MSG
+    Cilium course lab VM is up.
+
+      vagrant ssh
+      cd ~/cilium-course-bb/scenario-1-installation-cilium
+
+    No cluster has been created: each scenario's create-kind-cluster.sh
+    creates the kind cluster it needs.
+  MSG
+end

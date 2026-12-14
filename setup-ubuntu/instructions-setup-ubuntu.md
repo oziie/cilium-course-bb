@@ -1,11 +1,17 @@
 # Setup — Preparing an Ubuntu Host for the Labs
 
-> **Note:** This is the prerequisite step for every scenario in this repository. If you
-> are using the Bulut Bilisimciler (BB) hosted lab environment, the cluster and CLIs are
-> already provisioned — skip straight to
-> [Scenario 1](../scenario-1-installation-cilium/instructions-scenario-1.md).
+> **Note:** This is the prerequisite step for every scenario in this repository. The labs
+> run on your own environment: the Bulut Bilisimciler (BB) platform shows the
+> instructions, but it cannot provide the privileged environment Cilium needs.
 
-Follow this page to install the lab tools on your own machine: Docker,
+Pick one way to build the lab environment:
+
+| You have | Use |
+| --- | --- |
+| Windows, macOS, or Linux that is not Ubuntu | **[Vagrant + VirtualBox VM](vagrant/instructions-vagrant.md)** (recommended). It creates an Ubuntu VM and runs this page's script in it for you. |
+| An Ubuntu 22.04 / 24.04 machine or VM you can dedicate to the labs | This page. |
+
+Follow this page to install the lab tools on an Ubuntu machine: Docker,
 [kind](https://kind.sigs.k8s.io/), kubectl, Helm and the Cilium/Hubble CLIs.
 
 This page does **not** create a cluster. Each scenario needs a different cluster layout,
