@@ -11,9 +11,13 @@ installation.
 - `cilium-cli`
 - `hubble`
 
-If you are building the lab on your own Ubuntu machine, follow
+Every scenario runs in your own lab environment. If you do not have one yet, create the
+lab VM with Vagrant and VirtualBox:
+[setup-ubuntu/vagrant/instructions-vagrant.md](../setup-ubuntu/vagrant/instructions-vagrant.md).
+On a dedicated Ubuntu machine, follow
 [setup-ubuntu/instructions-setup-ubuntu.md](../setup-ubuntu/instructions-setup-ubuntu.md)
-first to install them.
+instead. Run all the commands below inside the VM (`vagrant ssh`) or on that Ubuntu
+machine.
 
 ## Step 1 — Create the kind Cluster
 

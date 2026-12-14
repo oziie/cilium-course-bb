@@ -32,18 +32,28 @@ By the end of the course, learners will be able to:
 
 ### Building the Lab Environment
 
-**[setup-ubuntu/](setup-ubuntu/)** — step-by-step instructions to install every CLI above
-on Ubuntu 22.04 / 24.04, plus an idempotent `setup-ubuntu.sh` that does it in one command.
+The labs run in your own environment: Cilium needs a real Linux kernel and a Docker
+daemon that can start privileged containers, which the Bulut Bilisimciler platform cannot
+provide. Pick one:
+
+- **[setup-ubuntu/vagrant/](setup-ubuntu/vagrant/instructions-vagrant.md)** (recommended)
+  — a `Vagrantfile` that creates an Ubuntu 24.04 VM in VirtualBox on Windows, macOS or
+  Linux and installs every CLI in it:
+
+  ```bash
+  cd setup-ubuntu/vagrant && vagrant up && vagrant ssh
+  ```
+
+- **[setup-ubuntu/](setup-ubuntu/instructions-setup-ubuntu.md)** — step-by-step
+  instructions for a dedicated Ubuntu 22.04 / 24.04 machine, plus an idempotent
+  `setup-ubuntu.sh` that does it in one command:
+
+  ```bash
+  cd setup-ubuntu && ./setup-ubuntu.sh
+  ```
+
 Clusters are not created here: every scenario folder ships a `create-kind-cluster.sh`
 script and the kind config file it uses.
-
-```bash
-cd setup-ubuntu && ./setup-ubuntu.sh
-```
-
-Learners on the Bulut Bilisimciler hosted environment can skip this — the CLIs are
-pre-installed, and each scenario's first step creates the cluster (see
-[Bulut Bilisimciler Platform](#bulut-bilisimciler-platform-bb-template)).
 
 ## Course Content
 
@@ -62,8 +72,8 @@ eBPF, what eBPF is, how Cilium is built, and when to pick it. The diagrams live 
 **Setup — Preparing an Ubuntu Host**
 [setup-ubuntu/](setup-ubuntu/)
 
-Install Docker, kubectl, kind, Helm and the Cilium/Hubble CLIs — the tools every scenario
-below uses.
+Create the lab VM with Vagrant and VirtualBox, or prepare your own Ubuntu machine: Docker,
+kubectl, kind, Helm and the Cilium/Hubble CLIs — the tools every scenario below uses.
 
 **Lab cluster**
 
@@ -181,7 +191,11 @@ Look inside Cilium's data plane on a kube-proxy-free cluster: list the eBPF prog
 │   └── bb-template/
 ├── setup-ubuntu/                     
 │   ├── instructions-setup-ubuntu.md  # preparation instructions for only self-provisioned lab platform (binaries etc.) 
-│   └── setup-ubuntu.sh               # scripted preparations steps for only self-provisioned lab platform
+│   ├── setup-ubuntu.sh               # scripted preparations steps for only self-provisioned lab platform
+│   ├── install-clis.sh               # CLIs only, no sudo/Docker (unprivileged containers)
+│   └── vagrant/
+│       ├── Vagrantfile               # Ubuntu 24.04 lab VM in VirtualBox, provisioned with setup-ubuntu.sh
+│       └── instructions-vagrant.md   # creating and using the lab VM (Windows, macOS, Linux)
 ├── scenario-1-installation-cilium/ 
 │   ├── instructions-scenario-1.md  # instructions/scenario steps for only self-provisioned lab platform
 │   ├── bb-template/              # scenario steps template for only BulutBilisimciler platform 
@@ -193,9 +207,11 @@ Look inside Cilium's data plane on a kube-proxy-free cluster: list the eBPF prog
 ## Bulut Bilisimciler Platform (`bb-template/`)
 
 Every scenario folder has a `bb-template/` folder. It defines the scenario's steps and
-structure for the [Bulut Bilisimciler](https://bulutbilisimciler.com) platform, where
-learners run the lab in the browser. The platform shows the instructions step by step
-next to a terminal.
+structure for the [Bulut Bilisimciler](https://bulutbilisimciler.com) platform, which
+shows the instructions step by step. BB cannot provide the privileged environment Cilium
+needs, so learners run the commands in their own lab VM
+([setup-ubuntu/vagrant/](setup-ubuntu/vagrant/instructions-vagrant.md)); every
+`en_intro.md` / `tr_intro.md` links to that guide.
 
 | File | Purpose |
 | --- | --- |
@@ -211,8 +227,8 @@ the `en_` or `tr_` file for the learner's language.
 The steps cover the same content as `instructions-scenario-N.md`, adapted to the
 platform:
 
-- The learner starts on a fresh Ubuntu machine with the CLIs installed but **no cluster
-  and no repository files**. Step 1 of every scenario creates the kind cluster and
+- The steps assume a machine with the CLIs installed but **no cluster and no repository
+  files** (the lab VM qualifies). Step 1 of every scenario creates the kind cluster and
   installs Cilium with plain commands (no `create-kind-cluster.sh`).
 - Manifests are written inline in the commands (`kubectl apply -f - <<EOF`), so each step
   is self-contained.
