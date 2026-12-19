@@ -1,0 +1,2 @@
+# Vagrant: per-machine VM state (VirtualBox ID, generated SSH key)
+.vagrant/

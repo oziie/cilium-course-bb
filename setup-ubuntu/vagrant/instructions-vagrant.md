@@ -53,6 +53,10 @@ VBoxManage --version
 vagrant --version
 ```
 
+> **Tested on:** macOS on an Apple Silicon Mac (M4 Pro) with VirtualBox 7.2.24 and
+> Vagrant 2.4.9. On Apple Silicon, Vagrant picks the `arm64` build of the box by itself:
+> there is nothing to configure.
+
 > **Note (Windows):** VirtualBox is slow, or fails to start the VM, while Hyper-V is in
 > use. Hyper-V is turned on by WSL 2, Docker Desktop, Windows Sandbox and "Memory
 > integrity" (Core Isolation). If `vagrant up` hangs or the VM is very slow, see
@@ -87,7 +91,23 @@ The first run takes 5 to 15 minutes. Vagrant:
 3. shares the repository root into the VM at `/home/vagrant/cilium-course-bb`;
 4. runs [`../setup-ubuntu.sh`](../setup-ubuntu.sh) inside the VM to install the lab tools.
 
-The output ends with `Tools installed. No cluster was created`.
+The output ends with `Tools installed. No cluster was created`, followed by the message
+`Cilium course lab VM is up.` For reference, on the tested Mac the box download (about
+1 GiB) took about 3 minutes and the tool installation about 3 more.
+
+These messages can appear during `vagrant up`. They are expected and need no action:
+
+| Message | Why it is harmless |
+| --- | --- |
+| `Fixed port collision for 22 => 2222. Now on port 22xx.` | Port 2222 is already used on your computer, so Vagrant picked another port for SSH. `vagrant ssh` uses it automatically. |
+| `Vagrant is currently configured to create VirtualBox synced folders with the SharedFoldersEnableSymlinksCreate option enabled...` | Informational. It allows symlinks in the shared repository folder. |
+| `dpkg-preconfigure: unable to re-open stdin: No such file or directory` | Normal for a package install that runs without a terminal. |
+| `rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL` | Normal while Ubuntu updates its certificate store. |
+| `Run 'newgrp docker' (or log out and back in) before using kind.` | Not needed here: every `vagrant ssh` is a new login, so Docker works without `sudo` straight away. |
+
+Vagrant keeps the state of the VM (its VirtualBox ID and SSH key) in a `.vagrant/` folder
+next to the `Vagrantfile`. It is ignored by Git. Do not delete it while the VM exists,
+or Vagrant loses track of the VM.
 
 To give the VM more resources, set them before `vagrant up` (memory in MiB):
 
@@ -104,6 +124,15 @@ To change the size of a VM that already exists, set the variables and run `vagra
 ---
 
 ## 5. Open a Shell in the VM
+
+For a quick check from your computer, without opening a shell:
+
+```bash
+vagrant ssh -c "docker ps && kind version && cilium version --client"
+```
+
+It prints an empty container list (no `permission denied`), the kind version and the
+cilium-cli version. Then open a shell:
 
 ```bash
 vagrant ssh
