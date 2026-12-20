@@ -228,3 +228,6 @@ docker system prune -a
 
 Continue with
 **[Scenario 1 — Installing Cilium](../scenario-1-installation-cilium/instructions-scenario-1.md)**.
+
+In every scenario folder, follow the `instructions-scenario-N.md` file; you don't need
+the `bb-template/` folder (it is only for the BB platform).

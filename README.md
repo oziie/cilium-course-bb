@@ -2,6 +2,13 @@
 
 > This repository contains the hands-on lab scenarios for the **Cilium & eBPF** course published on the [Bulut Bilisimciler](https://bulutbilisimciler.com) internal learning platform.
 
+> **Using this repository outside the Bulut Bilisimciler platform?**
+> You can ignore the `bb-template/` folders. They only hold the step pages for the
+> Bulut Bilisimciler (BB) platform. In your own environment, set up the lab VM
+> ([setup-ubuntu/vagrant/](setup-ubuntu/vagrant/instructions-vagrant.md)) and then follow
+> each scenario's `instructions-scenario-N.md` file. It has the full content and uses the
+> scripts and YAML files in the same folder.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/cilium-logo-dark.svg">
@@ -205,6 +212,9 @@ Look inside Cilium's data plane on a kube-proxy-free cluster: list the eBPF prog
 ```
 
 ## Bulut Bilisimciler Platform (`bb-template/`)
+
+You only need `bb-template/` to publish a scenario on the BB platform. To run the labs
+yourself, use `instructions-scenario-N.md` and skip this section.
 
 Every scenario folder has a `bb-template/` folder. It defines the scenario's steps and
 structure for the [Bulut Bilisimciler](https://bulutbilisimciler.com) platform, which

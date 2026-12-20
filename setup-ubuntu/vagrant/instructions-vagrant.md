@@ -203,6 +203,9 @@ In the VM, continue with
 cd ~/cilium-course-bb/scenario-1-installation-cilium
 ```
 
+In every scenario folder, follow the `instructions-scenario-N.md` file; you don't need
+the `bb-template/` folder (it is only for the BB platform).
+
 ---
 
 ## Troubleshooting
