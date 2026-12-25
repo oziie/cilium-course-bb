@@ -12,8 +12,15 @@ cluster. Three Cilium features work together:
 | LB-IPAM (`CiliumLoadBalancerIPPool`) | gives `LoadBalancer` Services an external IP from a pool you define |
 | L2 announcements (`CiliumL2AnnouncementPolicy`) | makes a node answer ARP requests for that IP, so the machine running kind can reach it |
 
-This scenario needs a cluster **without kube-proxy**: Cilium replaces it. `kubeProxyMode: none` tells kind not to
-install kube-proxy:
+This scenario needs a cluster **without kube-proxy**: Cilium replaces it. kube-proxy
+cannot be removed from an existing cluster, so if a cluster from a previous scenario
+exists, delete it first:
+
+```bash
+kind delete cluster --name kind
+```
+
+Then create the new cluster. `kubeProxyMode: none` tells kind not to install kube-proxy:
 
 ```bash
 cat > light-lab.yaml <<EOF
