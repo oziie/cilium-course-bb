@@ -7,6 +7,23 @@ uygulamanın trafiğini izleyeceksiniz: poddan poda, poddan Service'e, DNS sorgu
 kümeden çıkan trafik ve başarısız bir bağlantı. Hiçbir ağ politikası kullanılmaz: Hubble
 yalnızca gözlemler.
 
+Bu senaryo için bir çalışma klasörü oluşturun ve klasöre geçin. Senaryonun tüm
+komutlarını bu klasörden çalıştırın:
+
+```bash
+mkdir -p ~/sc6 && cd ~/sc6
+```
+
+Yeni bir terminal açarsanız `cd ~/sc6` ile klasöre geri dönün.
+
+> **Not: Mevcut kümenizi kullanabilirsiniz.** Bu senaryo, Senaryo 1–5 ile aynı küme
+> ve Cilium ayarlarını kullanır. O küme hâlâ çalışıyorsa silmeyin: aşağıdaki kind ve
+> Cilium kurulum komutlarını atlayın ve `cilium status --wait` komutundan devam edin.
+> Kümeniz yoksa tüm komutları çalıştırın.
+>
+> Sonraki bazı senaryolar yeni bir küme gerektirir. Eski kümeyi ne zaman silmeniz
+> gerektiği o senaryolarda açıkça belirtilir.
+
 kind yapılandırma dosyasını yazın ve kümeyi oluşturun. `disableDefaultCNI: true`,
 kind'ın varsayılan ağ eklentisini kapatır; böylece pod ağını Cilium yönetebilir:
 

@@ -12,8 +12,25 @@ yola göre yönlendirme yapar; fazlası controller'a özel annotation'lar gerekt
 | `Gateway` | platform ekibi | bir giriş noktası: listener'lar, portlar, bir IP |
 | `HTTPRoute` | uygulama ekibi | yönlendirme kuralları: eşleşmeler, backend'ler, ağırlıklar |
 
-Bu senaryo **kube-proxy olmayan** bir küme gerektirir: onun yerini Cilium alır. `kubeProxyMode: none`, kind'a kube-proxy
-kurmamasını söyler:
+Bu senaryo için bir çalışma klasörü oluşturun ve klasöre geçin. Senaryonun tüm
+komutlarını bu klasörden çalıştırın:
+
+```bash
+mkdir -p ~/sc9 && cd ~/sc9
+```
+
+Yeni bir terminal açarsanız `cd ~/sc9` ile klasöre geri dönün.
+
+Bu senaryo **kube-proxy olmayan** bir küme gerektirir: onun yerini Cilium alır.
+Gateway API CRD'leri de Cilium'dan önce kurulmalıdır, bu yüzden yeni bir kümeye
+ihtiyacınız vardır. **Önceki bir senaryodan kalan küme varsa önce onu silin (zorunlu):**
+
+```bash
+kind delete cluster --name kind
+```
+
+Ardından yeni kümeyi oluşturun. `kubeProxyMode: none`, kind'a kube-proxy kurmamasını
+söyler:
 
 ```bash
 cat > light-lab.yaml <<EOF

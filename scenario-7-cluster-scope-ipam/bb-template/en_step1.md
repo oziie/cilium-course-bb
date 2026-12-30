@@ -10,6 +10,15 @@ special Kubernetes configuration. Its advantage is that the cluster can have **s
 pools instead of one. But if the pools are too small, pods still run out of addresses.
 This scenario simulates exactly that.
 
+Create a working folder for this scenario and go into it. Run all commands of this
+scenario from this folder:
+
+```bash
+mkdir -p ~/sc7 && cd ~/sc7
+```
+
+If you open a new terminal, return to the folder with `cd ~/sc7`.
+
 **If exists, delete any previous cluster first (mandatory).** The IPAM mode is set when Cilium is
 installed and **cannot be changed on a running cluster**. If a cluster from an earlier
 scenario exists, it uses `ipam.mode=kubernetes`, so delete it:

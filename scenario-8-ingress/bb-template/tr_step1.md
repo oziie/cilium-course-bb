@@ -12,6 +12,15 @@ ile dışarıya açacak, ona harici bir IP verecek ve kümenin dışından `curl
 | LB-IPAM (`CiliumLoadBalancerIPPool`) | `LoadBalancer` Service'lerine, sizin tanımladığınız bir havuzdan harici IP verir |
 | L2 duyuruları (`CiliumL2AnnouncementPolicy`) | bir düğümün bu IP için gelen ARP isteklerine cevap vermesini sağlar; böylece kind'ı çalıştıran makine IP'ye ulaşabilir |
 
+Bu senaryo için bir çalışma klasörü oluşturun ve klasöre geçin. Senaryonun tüm
+komutlarını bu klasörden çalıştırın:
+
+```bash
+mkdir -p ~/sc8 && cd ~/sc8
+```
+
+Yeni bir terminal açarsanız `cd ~/sc8` ile klasöre geri dönün.
+
 Bu senaryo **kube-proxy olmayan** bir küme gerektirir: onun yerini Cilium alır. kube-proxy
 mevcut bir kümeden kaldırılamaz; bu yüzden önceki bir senaryodan kalan küme varsa önce
 onu silin:

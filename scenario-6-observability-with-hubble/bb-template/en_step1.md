@@ -6,6 +6,23 @@ In this scenario you turn on **Hubble**, Cilium's observability layer, and watch
 traffic of a small application: pod to pod, pod to Service, DNS lookups, traffic leaving
 the cluster and a failed connection. No network policy is used: Hubble only observes.
 
+Create a working folder for this scenario and go into it. Run all commands of this
+scenario from this folder:
+
+```bash
+mkdir -p ~/sc6 && cd ~/sc6
+```
+
+If you open a new terminal, return to the folder with `cd ~/sc6`.
+
+> **Note: you can keep your existing cluster.** This scenario uses the same cluster and
+> Cilium settings as Scenarios 1–5. If that cluster is still running, do not delete
+> it: skip the kind and Cilium installation commands below and continue from
+> `cilium status --wait`. If you have no cluster, run all the commands.
+>
+> Some later scenarios do need a new cluster. They tell you clearly when to delete the
+> old one.
+
 Write the kind configuration file and create the cluster. `disableDefaultCNI: true` turns
 off kind's default network plugin so that Cilium can manage pod networking:
 

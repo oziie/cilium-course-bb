@@ -28,6 +28,15 @@ three building blocks Cilium is made of:
              packet ──▶ hook (lxc / eth0 / cilium_vxlan)
 ```
 
+Create a working folder for this scenario and go into it. Run all commands of this
+scenario from this folder:
+
+```bash
+mkdir -p ~/sc11 && cd ~/sc11
+```
+
+If you open a new terminal, return to the folder with `cd ~/sc11`.
+
 This scenario uses a cluster **without kube-proxy**, so Services are handled by eBPF
 only. Delete any previous cluster, then create the new one:
 

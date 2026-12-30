@@ -12,6 +12,15 @@ cluster. Three Cilium features work together:
 | LB-IPAM (`CiliumLoadBalancerIPPool`) | gives `LoadBalancer` Services an external IP from a pool you define |
 | L2 announcements (`CiliumL2AnnouncementPolicy`) | makes a node answer ARP requests for that IP, so the machine running kind can reach it |
 
+Create a working folder for this scenario and go into it. Run all commands of this
+scenario from this folder:
+
+```bash
+mkdir -p ~/sc8 && cd ~/sc8
+```
+
+If you open a new terminal, return to the folder with `cd ~/sc8`.
+
 This scenario needs a cluster **without kube-proxy**: Cilium replaces it. kube-proxy
 cannot be removed from an existing cluster, so if a cluster from a previous scenario
 exists, delete it first:

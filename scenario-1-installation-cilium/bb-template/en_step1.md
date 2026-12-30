@@ -7,6 +7,15 @@ cluster. First, create a local cluster with **kind** (Kubernetes in Docker): 1
 control-plane node and 2 worker nodes. Having two workers lets the later scenarios show
 traffic between pods on different nodes.
 
+Create a working folder for this scenario and go into it. Run all commands of this
+scenario from this folder:
+
+```bash
+mkdir -p ~/sc1 && cd ~/sc1
+```
+
+If you open a new terminal, return to the folder with `cd ~/sc1`.
+
 Write the kind configuration file:
 
 ```bash

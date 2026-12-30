@@ -32,6 +32,15 @@ The outside world sees one IP, wherever the pod runs.
 
 The IPs above are examples; you will see your own in Step 2.
 
+Create a working folder for this scenario and go into it. Run all commands of this
+scenario from this folder:
+
+```bash
+mkdir -p ~/sc10 && cd ~/sc10
+```
+
+If you open a new terminal, return to the folder with `cd ~/sc10`.
+
 Like Scenarios 8 and 9, the Egress Gateway needs a cluster **without kube-proxy**.
 If exists, delete any previous cluster, then create the new one:
 

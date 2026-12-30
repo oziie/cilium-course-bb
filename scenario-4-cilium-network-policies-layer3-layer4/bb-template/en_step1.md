@@ -22,6 +22,23 @@ tier runs in its own namespace, and only the traffic each tier really needs is a
 First, build the lab cluster: 1 control-plane and 2 worker nodes, with Cilium as the
 network plugin (CNI).
 
+Create a working folder for this scenario and go into it. Run all commands of this
+scenario from this folder:
+
+```bash
+mkdir -p ~/sc4 && cd ~/sc4
+```
+
+If you open a new terminal, return to the folder with `cd ~/sc4`.
+
+> **Note: you can keep your existing cluster.** This scenario uses the same cluster and
+> Cilium settings as Scenarios 1–3. If that cluster is still running, do not delete
+> it: skip the kind and Cilium installation commands below and continue from
+> `cilium status --wait`. If you have no cluster, run all the commands.
+>
+> Some later scenarios do need a new cluster. They tell you clearly when to delete the
+> old one.
+
 Write the kind configuration file and create the cluster. `disableDefaultCNI: true` turns
 off kind's default network plugin so that Cilium can manage pod networking:
 

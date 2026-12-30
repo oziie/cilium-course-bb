@@ -29,6 +29,15 @@ yapı taşına bakacaksınız:
              paket ──▶ hook (lxc / eth0 / cilium_vxlan)
 ```
 
+Bu senaryo için bir çalışma klasörü oluşturun ve klasöre geçin. Senaryonun tüm
+komutlarını bu klasörden çalıştırın:
+
+```bash
+mkdir -p ~/sc11 && cd ~/sc11
+```
+
+Yeni bir terminal açarsanız `cd ~/sc11` ile klasöre geri dönün.
+
 Bu senaryo **kube-proxy olmayan** bir küme kullanır, böylece Service'ler yalnızca eBPF
 ile yönetilir. Önceki kümeyi silin, ardından yenisini oluşturun:
 

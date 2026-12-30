@@ -33,6 +33,15 @@ ile dışarı çıkarır. Pod nerede çalışırsa çalışsın dış dünya tek
 
 Yukarıdaki IP'ler örnektir; kendi değerlerinizi 2. adımda göreceksiniz.
 
+Bu senaryo için bir çalışma klasörü oluşturun ve klasöre geçin. Senaryonun tüm
+komutlarını bu klasörden çalıştırın:
+
+```bash
+mkdir -p ~/sc10 && cd ~/sc10
+```
+
+Yeni bir terminal açarsanız `cd ~/sc10` ile klasöre geri dönün.
+
 Senaryo 8 ve 9'daki gibi Egress Gateway de **kube-proxy olmayan** bir küme gerektirir.
 Eğer varsa, önceki kümeyi silin, ardından yenisini oluşturun:
 

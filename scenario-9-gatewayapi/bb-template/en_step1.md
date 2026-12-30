@@ -12,12 +12,25 @@ successor, and it splits the job into resources owned by different roles:
 | `Gateway` | platform team | an entry point: listeners, ports, an IP |
 | `HTTPRoute` | application team | routing rules: matches, backends, weights |
 
-This scenario needs a cluster **without kube-proxy**: Cilium replaces it.`kubeProxyMode: none` tells kind not to
-install kube-proxy:
+Create a working folder for this scenario and go into it. Run all commands of this
+scenario from this folder:
+
+```bash
+mkdir -p ~/sc9 && cd ~/sc9
+```
+
+If you open a new terminal, return to the folder with `cd ~/sc9`.
+
+This scenario needs a cluster **without kube-proxy**: Cilium replaces it. The Gateway API
+CRDs must also be installed before Cilium, so you need a new cluster. **If a cluster from
+a previous scenario exists, delete it first (mandatory):**
 
 ```bash
 kind delete cluster --name kind
 ```
+
+Then create the new cluster. `kubeProxyMode: none` tells kind not to install kube-proxy:
+
 ```bash
 cat > light-lab.yaml <<EOF
 kind: Cluster

@@ -26,6 +26,33 @@ ve bir podun internet erişimini tek bir **alan adıyla** sınırlayacaksınız.
 Önce lab kümesini kurun: 1 control-plane ve 2 worker düğümü, ağ eklentisi (CNI)
 olarak Cilium.
 
+Bu senaryo için bir çalışma klasörü oluşturun ve klasöre geçin. Senaryonun tüm
+komutlarını bu klasörden çalıştırın:
+
+```bash
+mkdir -p ~/sc5 && cd ~/sc5
+```
+
+Yeni bir terminal açarsanız `cd ~/sc5` ile klasöre geri dönün.
+
+> **Not: Mevcut kümenizi kullanabilirsiniz.** Bu senaryo, Senaryo 1–4 ile aynı küme
+> ve Cilium ayarlarını kullanır. O küme hâlâ çalışıyorsa silmeyin: aşağıdaki kind ve
+> Cilium kurulum komutlarını atlayın ve `cilium status --wait` komutundan devam edin.
+> Kümeniz yoksa tüm komutları çalıştırın.
+>
+> Sonraki bazı senaryolar yeni bir küme gerektirir. Eski kümeyi ne zaman silmeniz
+> gerektiği o senaryolarda açıkça belirtilir.
+
+Senaryo 4'teki kümeyi kullanıyorsanız önce o senaryonun uygulamalarını ve politikalarını
+silin, çünkü bu senaryoyla çakışırlar:
+
+```bash
+kubectl delete namespace frontend backend database --ignore-not-found
+```
+```bash
+kubectl delete pod intruder -n default --ignore-not-found
+```
+
 kind yapılandırma dosyasını yazın ve kümeyi oluşturun. `disableDefaultCNI: true`,
 kind'ın varsayılan ağ eklentisini kapatır; böylece pod ağını Cilium yönetebilir:
 

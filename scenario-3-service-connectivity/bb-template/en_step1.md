@@ -6,6 +6,23 @@ In this scenario you put a Kubernetes **Service** in front of an nginx applicati
 reach it from a client pod **by name** instead of by pod IP. First, build the lab
 cluster: 1 control-plane and 2 worker nodes, with Cilium as the network plugin (CNI).
 
+Create a working folder for this scenario and go into it. Run all commands of this
+scenario from this folder:
+
+```bash
+mkdir -p ~/sc3 && cd ~/sc3
+```
+
+If you open a new terminal, return to the folder with `cd ~/sc3`.
+
+> **Note: you can keep your existing cluster.** This scenario uses the same cluster and
+> Cilium settings as Scenarios 1–2. If that cluster is still running, do not delete
+> it: skip the kind and Cilium installation commands below and continue from
+> `cilium status --wait`. If you have no cluster, run all the commands.
+>
+> Some later scenarios do need a new cluster. They tell you clearly when to delete the
+> old one.
+
 Write the kind configuration file and create the cluster. `disableDefaultCNI: true` turns
 off kind's default network plugin so that Cilium can manage pod networking:
 
