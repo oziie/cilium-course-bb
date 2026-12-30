@@ -70,7 +70,7 @@ Clone the repository with Unix line endings. The lab scripts are Bash scripts, a
 line endings (CRLF) break them inside the VM with errors like `$'\r': command not found`.
 
 ```bash
-git clone --config core.autocrlf=false https://github.com/<your-org>/cilium-course-bb.git
+git clone --config core.autocrlf=false https://github.com/oziie/cilium-course-bb.git
 cd cilium-course-bb/setup-ubuntu/vagrant
 ```
 

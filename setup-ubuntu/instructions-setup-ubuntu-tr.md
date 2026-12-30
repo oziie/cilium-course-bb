@@ -31,7 +31,7 @@ Script tüm CLI'ları kurar. Idempotent'tir: tekrar çalıştırıldığında za
 atlar.
 
 ```bash
-git clone https://github.com/<your-org>/cilium-course-bb.git
+git clone https://github.com/oziie/cilium-course-bb.git
 cd cilium-course-bb/setup-ubuntu
 ./setup-ubuntu.sh
 ```

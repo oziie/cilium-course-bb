@@ -72,7 +72,7 @@ Depoyu Unix satır sonlarıyla klonlayın. Lab script'leri Bash script'leridir v
 satır sonları (CRLF), VM içinde `$'\r': command not found` gibi hatalarla bunları bozar.
 
 ```bash
-git clone --config core.autocrlf=false https://github.com/<your-org>/cilium-course-bb.git
+git clone --config core.autocrlf=false https://github.com/oziie/cilium-course-bb.git
 cd cilium-course-bb/setup-ubuntu/vagrant
 ```
 

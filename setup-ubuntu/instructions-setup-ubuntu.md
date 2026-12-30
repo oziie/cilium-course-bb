@@ -30,7 +30,7 @@ The script installs every CLI. It is idempotent: re-running it skips whatever is
 present.
 
 ```bash
-git clone https://github.com/<your-org>/cilium-course-bb.git
+git clone https://github.com/oziie/cilium-course-bb.git
 cd cilium-course-bb/setup-ubuntu
 ./setup-ubuntu.sh
 ```
