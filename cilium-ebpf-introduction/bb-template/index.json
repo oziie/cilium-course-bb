@@ -2,7 +2,10 @@
     "scenario": {
         "steps": [
             {
-                "text": "step1.md",
+                "text": "step1.md"
+            },
+            {
+                "text": "step2.md",
                 "verify": "verify.json"
             }
         ],
